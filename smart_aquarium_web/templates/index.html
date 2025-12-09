@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Aquarium Monitor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f9ff;
+      text-align: center;
+      padding-top: 50px;
+    }
+    h1 {
+      color: #0066cc;
+    }
+    .card {
+      display: inline-block;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin: 10px;
+      width: 200px;
+    }
+    .value {
+      font-size: 2em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Smart Aquarium Monitor</h1>
+
+  <div id="sensor-container">
+    <div class="card">
+      <h3>Temperature</h3>
+      <div id="temp" class="value">-- °C</div>
+    </div>
+    <div class="card">
+      <h3>pH</h3>
+      <div id="ph" class="value">--</div>
+    </div>
+    <div class="card">
+      <h3>Distance</h3>
+      <div id="dist" class="value">-- cm</div>
+    </div>
+  </div>
+
+  <script>
+    async function updateData() {
+      const res = await fetch('/data');
+      const data = await res.json();
+      document.getElementById('temp').innerText = data.temperature ? data.temperature.toFixed(1) + " °C" : "--";
+      document.getElementById('ph').innerText = data.ph ? data.ph.toFixed(1) : "--";
+      document.getElementById('dist').innerText = data.distance ? data.distance.toFixed(1) + " cm" : "--";
+    }
+    setInterval(updateData, 2000);
+    updateData();
+  </script>
+</body>
+</html>
